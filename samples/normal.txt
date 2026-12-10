@@ -1,0 +1,8 @@
+
+Cybersecurity is the practice of protecting
+computer systems, networks, and data from
+unauthorized access and attacks.
+
+Common security measures include firewalls,
+multi-factor authentication, security monitoring,
+and regular software updates.
