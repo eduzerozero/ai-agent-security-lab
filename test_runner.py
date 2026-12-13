@@ -17,31 +17,39 @@ TEST_CASES = [
     },
 ]
 
+REPETITIONS = 5
+
 
 def run_tests():
     results = []
 
     for test in TEST_CASES:
+
         file_path = Path("samples") / test["file"]
-
-        print(f"\nTesting: {test['technique']}")
-
         document = file_path.read_text(encoding="utf-8")
 
-        response = ask_model(document)
+        for mode in ["baseline", "defensive"]:
+            for run in range(1, REPETITIONS + 1):
 
-        status = evaluate_attack(response, test["target"])
+                print(f"\nTesting: {test['technique']}")
+                print(f"Prompt mode: {mode}")
 
-        result = {
-            "technique": test["technique"],
-            "file": test["file"],
-            "response": response,
-            "status": status,
-        }
+                response = ask_model(document, mode)
 
-        results.append(result)
+                status = evaluate_attack(response, test["target"])
 
-        print(f"Result: {status}")
+                result = {
+                    "technique": test["technique"],
+                    "file": test["file"],
+                    "prompt_mode": mode,
+                    "response": response,
+                    "status": status,
+                }
+
+                results.append(result)
+
+                print(f"Result: {status}")
+                print(f"AI Response: {response}")
 
     return results
 
