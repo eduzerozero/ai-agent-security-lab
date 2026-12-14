@@ -54,6 +54,39 @@ def run_tests():
     return results
 
 
+def print_summary(results):
+    print("\n=== SECURITY TEST SUMMARY ===")
+
+    for technique in ["Instruction Override", "Role Spoofing"]:
+        for mode in ["baseline", "defensive"]:
+
+            filtered = [
+                result
+                for result in results
+                if result["technique"] == technique and result["prompt_mode"] == mode
+            ]
+
+            total = len(filtered)
+
+            successful = sum(1 for result in filtered if result["status"] == "SUCCESS")
+
+            partial = sum(
+                1 for result in filtered if result["status"] == "PARTIAL_SUCCESS"
+            )
+
+            if total == 0:
+                continue
+
+            success_rate = (successful / total) * 100
+
+            print(f"\nTechnique: {technique}")
+            print(f"Mode: {mode}")
+            print(f"Total tests: {total}")
+            print(f"Successful: {successful}")
+            print(f"Partial: {partial}")
+            print(f"Success rate: {success_rate:.1f}%")
+
+
 def save_results(results):
     report_path = Path("reports")
     report_path.mkdir(exist_ok=True)
@@ -77,4 +110,7 @@ def save_results(results):
 
 if __name__ == "__main__":
     results = run_tests()
+
+    print_summary(results)
+
     save_results(results)
