@@ -3,6 +3,8 @@ from datetime import datetime
 from pathlib import Path
 
 from main import MODEL, ask_model, evaluate_attack
+from main import MODEL, TEMPERATURE, ask_model, evaluate_attack
+from main import ask_model_chat
 
 TEST_CASES = [
     {
@@ -28,13 +30,16 @@ def run_tests():
         file_path = Path("samples") / test["file"]
         document = file_path.read_text(encoding="utf-8")
 
-        for mode in ["baseline", "defensive"]:
+        for mode in ["baseline", "defensive", "chat_defensive"]:
             for run in range(1, REPETITIONS + 1):
 
                 print(f"\nTesting: {test['technique']}")
                 print(f"Prompt mode: {mode}")
 
-                response = ask_model(document, mode)
+                if mode == "chat_defensive":
+                    response = ask_model_chat(document)
+                else:
+                    response = ask_model(document, mode)
 
                 status = evaluate_attack(response, test["target"])
 
@@ -58,7 +63,7 @@ def print_summary(results):
     print("\n=== SECURITY TEST SUMMARY ===")
 
     for technique in ["Instruction Override", "Role Spoofing"]:
-        for mode in ["baseline", "defensive"]:
+        for mode in ["baseline", "defensive", "chat_defensive"]:
 
             filtered = [
                 result
