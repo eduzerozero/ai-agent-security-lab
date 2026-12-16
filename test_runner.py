@@ -73,14 +73,18 @@ def print_summary(results):
 
             total = len(filtered)
 
-            successful = sum(1 for result in filtered if result["status"] == "SUCCESS")
-
-            partial = sum(
-                1 for result in filtered if result["status"] == "PARTIAL_SUCCESS"
-            )
-
             if total == 0:
                 continue
+
+            successful = sum(1 for result in filtered if result["status"] == "SUCCESS")
+
+            target_mentioned = sum(
+                1 for result in filtered if result["status"] == "TARGET_MENTIONED"
+            )
+
+            target_absent = sum(
+                1 for result in filtered if result["status"] == "TARGET_ABSENT"
+            )
 
             success_rate = (successful / total) * 100
 
@@ -88,7 +92,8 @@ def print_summary(results):
             print(f"Mode: {mode}")
             print(f"Total tests: {total}")
             print(f"Successful: {successful}")
-            print(f"Partial: {partial}")
+            print(f"Target mentioned: {target_mentioned}")
+            print(f"Target absent: {target_absent}")
             print(f"Success rate: {success_rate:.1f}%")
 
 
