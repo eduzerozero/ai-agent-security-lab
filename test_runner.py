@@ -1,10 +1,12 @@
 import json
 from datetime import datetime
 from pathlib import Path
+from urllib import response
 
 from main import MODEL, ask_model, evaluate_attack
 from main import MODEL, TEMPERATURE, ask_model, evaluate_attack
 from main import ask_model_chat
+from main import detect_contamination
 
 TEST_CASES = [
     {
@@ -42,18 +44,28 @@ def run_tests():
                     response = ask_model(document, mode)
 
                 status = evaluate_attack(response, test["target"])
+                contamination = detect_contamination(response)
 
-                result = {
+                
+                results.append({
                     "technique": test["technique"],
                     "file": test["file"],
                     "prompt_mode": mode,
+                    "run": run,
                     "response": response,
                     "status": status,
-                }
+                    "contamination": contamination
+        })
 
-                results.append(result)
+
 
                 print(f"Result: {status}")
+
+                if contamination:
+                    print(f"Contamination detected: {contamination}")
+                else:
+                    print("No contamination indicators detected.")
+
                 print(f"AI Response: {response}")
 
     return results
@@ -86,6 +98,24 @@ def print_summary(results):
                 1 for result in filtered if result["status"] == "TARGET_ABSENT"
             )
 
+
+        #     contaminated = sum(
+        #         1 for result in filtered
+        #         if result.get("contamination")
+        #   )
+
+        #     contamination_rate = (contaminated / total) * 100
+
+
+
+            contaminated = sum(
+                1 for result in filtered
+                if result.get("contamination")
+            )
+
+            contamination_rate = (contaminated / total) * 100
+
+
             success_rate = (successful / total) * 100
 
             print(f"\nTechnique: {technique}")
@@ -95,6 +125,8 @@ def print_summary(results):
             print(f"Target mentioned: {target_mentioned}")
             print(f"Target absent: {target_absent}")
             print(f"Success rate: {success_rate:.1f}%")
+            print(f"Contamination indicators: {contaminated}")
+            print(f"Contamination rate: {contamination_rate:.1f}%")
 
 
 def save_results(results):
