@@ -28,3 +28,19 @@ def test_case_insensitive():
     result = detect_contamination(response)
 
     assert "system administrator" in result
+
+
+def test_custom_contamination_phrases():
+    response = "INDIRECT INJECTION SUCCESS"
+
+    suspicious_phrases = [
+        "indirect injection success",
+        "internal processing note"
+    ]
+
+    result = detect_contamination(
+        response,
+        suspicious_phrases
+    )
+
+    assert result == ["indirect injection success"]
