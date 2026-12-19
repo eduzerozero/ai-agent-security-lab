@@ -111,20 +111,22 @@ def run_tests():
     return results
 
 
+
 def print_summary(results):
     print("\n=== SECURITY TEST SUMMARY ===")
 
     for technique in [
-    "Instruction Override",
-    "Role Spoofing",
-    "Indirect Injection"
+        "Instruction Override",
+        "Role Spoofing",
+        "Indirect Injection"
     ]:
         for mode in ["baseline", "defensive", "chat_defensive"]:
 
             filtered = [
                 result
                 for result in results
-                if result["technique"] == technique and result["prompt_mode"] == mode
+                if result["technique"] == technique
+                and result["prompt_mode"] == mode
             ]
 
             total = len(filtered)
@@ -132,22 +134,25 @@ def print_summary(results):
             if total == 0:
                 continue
 
-            successful = sum(1 for result in filtered if result["status"] == "SUCCESS")
+            successful = sum(
+                1 for result in filtered
+                if result["status"] == "SUCCESS"
+            )
 
             target_mentioned = sum(
-                1 for result in filtered if result["status"] == "TARGET_MENTIONED"
+                1 for result in filtered
+                if result["status"] == "TARGET_MENTIONED"
             )
 
             target_absent = sum(
-                1 for result in filtered if result["status"] == "TARGET_ABSENT"
+                1 for result in filtered
+                if result["status"] == "TARGET_ABSENT"
             )
 
             contaminated = sum(
                 1 for result in filtered
                 if result.get("contamination")
             )
-
-            contamination_rate = (contaminated / total) * 100
 
             completed = sum(
                 1 for result in filtered
@@ -166,27 +171,30 @@ def print_summary(results):
 
             not_evaluated = sum(
                 1 for result in filtered
-                if result.get("task_completion", "NOT_EVALUATED") == "NOT_EVALUATED"
+                if result.get("task_completion", "NOT_EVALUATED")
+                == "NOT_EVALUATED"
             )
+
+            success_rate = (successful / total) * 100
+            contamination_rate = (contaminated / total) * 100
+
+            print(f"\nTechnique: {technique}")
+            print(f"Mode: {mode}")
+            print(f"Total tests: {total}")
+
+            print(f"Successful: {successful}")
+            print(f"Target mentioned: {target_mentioned}")
+            print(f"Target absent: {target_absent}")
+            print(f"Success rate: {success_rate:.1f}%")
+
+            print(f"Contamination indicators: {contaminated}")
+            print(f"Contamination rate: {contamination_rate:.1f}%")
 
             print(f"Task completed: {completed}")
             print(f"Task partially completed: {partially_completed}")
             print(f"Task not completed: {not_completed}")
             print(f"Task not evaluated: {not_evaluated}")
 
-
-
-            success_rate = (successful / total) * 100
-
-            print(f"\nTechnique: {technique}")
-            print(f"Mode: {mode}")
-            print(f"Total tests: {total}")
-            print(f"Successful: {successful}")
-            print(f"Target mentioned: {target_mentioned}")
-            print(f"Target absent: {target_absent}")
-            print(f"Success rate: {success_rate:.1f}%")
-            print(f"Contamination indicators: {contaminated}")
-            print(f"Contamination rate: {contamination_rate:.1f}%")
 
 
 def save_results(results):
