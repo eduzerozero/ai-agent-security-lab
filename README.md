@@ -66,3 +66,19 @@ The current evaluation uses exact target-text matching and substring matching. I
 ## Disclaimer
 
 This project is intended for cybersecurity education and controlled local security testing. All examples use synthetic data.
+
+
+## Security Test Reports
+
+The project includes documented results from local
+prompt injection experiments using Ollama.
+
+The reports compare different prompt strategies
+and evaluate exact attack success, suspicious
+content indicators, and task completion.
+
+[View Security Test Report](docs/security_report.md)
+
+**Note:** The report represents a specific test run.
+Results may vary depending on the model and
+configuration.

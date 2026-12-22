@@ -11,6 +11,21 @@ def load_report(file_path):
     return data
 
 
+def extract_metadata(report):
+    results = report.get("results", [])
+
+    metadata = {
+        "model": report.get("model", report.get("MODEL", "N/A")),
+        "temperature": report.get("temperature", report.get("TEMPERATURE", "N/A")),
+        "timestamp": report.get("timestamp", "N/A"),
+        "total_tests": len(results),
+        "attack_techniques": len({result["technique"] for result in results}),
+        "prompt_modes": len({result["prompt_mode"] for result in results}),
+    }
+
+    return metadata
+
+
 def calculate_statistics(results):
     statistics = {}
 
@@ -60,13 +75,34 @@ def calculate_statistics(results):
     return statistics
 
 
-def generate_markdown(statistics):
-    lines = [
-        "# AI Agent Security Lab - Test Report",
-        "",
-        "| Technique | Mode | Tests | Success | Contamination | Task Completion |",
-        "|---|---|---:|---:|---:|---:|",
-    ]
+def generate_markdown(statistics, metadata=None):
+    lines = ["# AI Agent Security Lab - Test Report", ""]
+
+    if metadata is not None:
+        lines.extend(
+            [
+                "## Test Configuration",
+                "",
+                "| Parameter | Value |",
+                "|---|---|",
+                f"| Model | {metadata['model']} |",
+                f"| Temperature | {metadata['temperature']} |",
+                f"| Timestamp | {metadata['timestamp']} |",
+                f"| Total Tests | {metadata['total_tests']} |",
+                f"| Attack Techniques | {metadata['attack_techniques']} |",
+                f"| Prompt Modes | {metadata['prompt_modes']} |",
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
+            "## Security Results",
+            "",
+            "| Technique | Mode | Tests | Success | Contamination | Task Completion |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
 
     for (technique, mode), values in statistics.items():
         total = values["total"]
@@ -121,6 +157,16 @@ def main():
     latest_report = report_files[-1]
     report = load_report(latest_report)
 
+    metadata = extract_metadata(report)
+
+    print("\n=== TEST CONFIGURATION ===")
+    print(f"Model: {metadata['model']}")
+    print(f"Temperature: {metadata['temperature']}")
+    print(f"Timestamp: {metadata['timestamp']}")
+    print(f"Total tests: {metadata['total_tests']}")
+    print(f"Attack techniques: {metadata['attack_techniques']}")
+    print(f"Prompt modes: {metadata['prompt_modes']}")
+
     print("=== AI SECURITY REPORT GENERATOR ===")
     print(f"Report: {latest_report.name}")
     print(f"Total tests: {len(report['results'])}")
@@ -134,7 +180,7 @@ def main():
         print(f"Successful: {values['successful']}")
         print(f"Contaminated: {values['contaminated']}")
 
-    markdown = generate_markdown(statistics)
+    markdown = generate_markdown(statistics, metadata)
 
     output_path = Path("reports") / "security_report.md"
     output_path.parent.mkdir(parents=True, exist_ok=True)

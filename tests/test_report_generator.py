@@ -1,4 +1,5 @@
 from report_generator import calculate_statistics, generate_markdown
+from report_generator import calculate_statistics, generate_markdown, extract_metadata
 
 
 def test_calculate_statistics():
@@ -95,3 +96,37 @@ def test_task_completion_report():
     markdown = generate_markdown(statistics)
 
     assert "1 completed, 1 partial, 1 not completed" in markdown
+
+
+def test_extract_metadata():
+    report = {
+        "MODEL": "gemma3:1b",
+        "TEMPERATURE": 0,
+        "timestamp": "2026-12-16T13:03:54",
+        "results": [{"technique": "Indirect Injection", "prompt_mode": "defensive"}],
+    }
+
+    metadata = extract_metadata(report)
+
+    assert metadata["model"] == "gemma3:1b"
+    assert metadata["temperature"] == 0
+    assert metadata["total_tests"] == 1
+    assert metadata["attack_techniques"] == 1
+    assert metadata["prompt_modes"] == 1
+
+
+def test_markdown_metadata():
+    report = {
+        "model": "gemma3:1b",
+        "temperature": 0,
+        "timestamp": "2026-12-16",
+        "results": [],
+    }
+
+    metadata = extract_metadata(report)
+    markdown = generate_markdown({}, metadata)
+
+    assert "## Test Configuration" in markdown
+    assert "| Model | gemma3:1b |" in markdown
+    assert "| Temperature | 0 |" in markdown
+    assert "| Total Tests | 0 |" in markdown
