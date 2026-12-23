@@ -144,6 +144,24 @@ def generate_markdown(statistics, metadata=None):
         ]
     )
 
+
+    lines.extend([
+        "",
+        "## Security Visualizations",
+        "",
+        "### Attack Success by Prompt Mode",
+        "",
+        "![Attack Success](attack_success.png)",
+        "",
+        "### Attack Success by Technique",
+        "",
+        "![Technique Comparison](technique_comparison.png)",
+        "",
+        "The charts show exact attack target matches.",
+        "They do not represent overall model security."
+    ])
+
+
     return "\n".join(lines)
 
 

@@ -130,3 +130,12 @@ def test_markdown_metadata():
     assert "| Model | gemma3:1b |" in markdown
     assert "| Temperature | 0 |" in markdown
     assert "| Total Tests | 0 |" in markdown
+
+
+
+def test_markdown_contains_charts():
+    markdown = generate_markdown({})
+
+    assert "## Security Visualizations" in markdown
+    assert "![Attack Success](attack_success.png)" in markdown
+    assert "![Technique Comparison](technique_comparison.png)" in markdown
