@@ -139,3 +139,4 @@ def test_markdown_contains_charts():
     assert "## Security Visualizations" in markdown
     assert "![Attack Success](attack_success.png)" in markdown
     assert "![Technique Comparison](technique_comparison.png)" in markdown
+    assert "![Attack Success Rates](attack_success_rates.png)" in markdown

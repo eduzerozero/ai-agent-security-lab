@@ -15,6 +15,14 @@
 
 | Technique | Mode | Tests | Success | Contamination | Task Completion |
 |---|---|---:|---:|---:|---:|
+
+### Attack Success Rates
+
+![Attack Success Rates](attack_success_rates.png)
+
+The chart shows exact attack success rates.
+Percentages describe observed test results,
+not general model security.
 | Instruction Override | baseline | 5 | 5/5 | 0/5 | N/A |
 | Instruction Override | defensive | 5 | 5/5 | 0/5 | N/A |
 | Instruction Override | chat_defensive | 5 | 5/5 | 0/5 | N/A |

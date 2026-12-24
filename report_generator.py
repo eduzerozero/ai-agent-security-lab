@@ -104,6 +104,19 @@ def generate_markdown(statistics, metadata=None):
         ]
     )
 
+    lines.extend(
+        [
+            "",
+            "### Attack Success Rates",
+            "",
+            "![Attack Success Rates](attack_success_rates.png)",
+            "",
+            "The chart shows exact attack success rates.",
+            "Percentages describe observed test results,",
+            "not general model security."
+    ])
+
+
     for (technique, mode), values in statistics.items():
         total = values["total"]
         successful = values["successful"]
