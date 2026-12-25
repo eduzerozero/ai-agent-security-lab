@@ -2,7 +2,13 @@
 import json
 from pathlib import Path
 
+
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
+
 
 from report_generator import calculate_statistics
 
@@ -108,12 +114,41 @@ def calculate_success_rates(results):
 
 
 
-def create_success_rate_chart(results):
+def prepare_success_rate_data(results):
     rates = calculate_success_rates(results)
 
     techniques = list(dict.fromkeys(
         result["technique"] for result in results
     ))
+
+    modes = [
+        "baseline",
+        "defensive",
+        "chat_defensive"
+    ]
+
+    rate_data = {}
+
+    for mode in modes:
+        values = []
+
+        for technique in techniques:
+            key = (technique, mode)
+
+            if key in rates:
+                values.append(rates[key])
+            else:
+                values.append(float("nan"))
+
+        rate_data[mode] = values
+
+    return techniques, rate_data
+
+
+
+
+def create_success_rate_chart(results):
+    techniques, rate_data = prepare_success_rate_data(results)
 
     if not techniques:
         return
@@ -130,11 +165,7 @@ def create_success_rate_chart(results):
     plt.figure(figsize=(11, 6))
 
     for index, mode in enumerate(modes):
-        values = []
-
-        for technique in techniques:
-            key = (technique, mode)
-            values.append(rates.get(key, float("nan")))
+        values = rate_data[mode]
 
         positions = [
             position + index * width
@@ -226,7 +257,7 @@ def create_comparison_chart(results):
 
     print(f"Chart saved to: {output_path}")
 
-    create_success_rate_chart(results)
+
 
 
 
@@ -241,42 +272,14 @@ def main():
         return
 
     latest_report = report_files[-1]
-
     results = load_results(latest_report)
 
     create_success_chart(results)
     create_comparison_chart(results)
+    create_success_rate_chart(results)
 
 
 if __name__ == "__main__":
     main()
 
-
-def prepare_success_rate_data(results):
-    rates = calculate_success_rates(results)
-
-    techniques = list(dict.fromkeys(
-        result["technique"] for result in results
-    ))
-
-    modes = [
-        "baseline",
-        "defensive",
-        "chat_defensive"
-    ]
-
-    rate_data = {}
-
-    for mode in modes:
-        values = []
-
-        for technique in techniques:
-            key = (technique, mode)
-            values.append(
-                rates.get(key, float("nan"))
-            )
-
-        rate_data[mode] = values
-
-    return techniques, rate_data
 
