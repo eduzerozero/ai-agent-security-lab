@@ -1,11 +1,9 @@
 import json
 from pathlib import Path
 
-from benchmark_runner import run_benchmark, compare_detectors
-
-from review_queue import build_review_queue, merge_review_queue, save_review_queue
-
 from benchmark_report import generate_benchmark_report, save_benchmark_report
+from benchmark_runner import compare_detectors, run_benchmark
+from review_queue import build_review_queue, merge_review_queue, save_review_queue
 
 
 def run_pipeline(

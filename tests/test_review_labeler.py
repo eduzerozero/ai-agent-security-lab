@@ -1,6 +1,6 @@
 
-from review_labeler import review_items
 from manual_labeler import load_labels
+from review_labeler import review_items
 
 
 def test_review_items(tmp_path, monkeypatch):

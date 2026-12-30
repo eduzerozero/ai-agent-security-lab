@@ -1,5 +1,4 @@
-from report_generator import calculate_statistics, generate_markdown
-from report_generator import calculate_statistics, generate_markdown, extract_metadata
+from report_generator import calculate_statistics, extract_metadata, generate_markdown
 
 
 def test_calculate_statistics():

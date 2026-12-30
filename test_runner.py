@@ -1,13 +1,15 @@
 import json
 from datetime import datetime
 from pathlib import Path
-from urllib import response
 
-from main import MODEL, ask_model, evaluate_attack
-from main import MODEL, TEMPERATURE, ask_model, evaluate_attack
-from main import ask_model_chat
-from main import detect_contamination
-from main import evaluate_task_completion
+from main import (
+    MODEL,
+    ask_model,
+    ask_model_chat,
+    detect_contamination,
+    evaluate_attack,
+    evaluate_task_completion,
+)
 
 TEST_CASES = [
     {

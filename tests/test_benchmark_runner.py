@@ -1,9 +1,7 @@
 import pytest
 
-from benchmark_runner import run_benchmark
-from benchmark_runner import compare_detectors
-from review_queue import build_review_queue
-from review_queue import merge_review_queue
+from benchmark_runner import compare_detectors, run_benchmark
+from review_queue import build_review_queue, merge_review_queue
 
 
 def test_benchmark_detects_false_negative():

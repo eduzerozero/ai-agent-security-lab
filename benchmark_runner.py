@@ -1,14 +1,15 @@
 
 import json
 from pathlib import Path
+
 from advanced_detector import analyze_response
-from main import evaluate_attack
 from detection_metrics import (
     calculate_confusion_matrix,
     calculate_detection_metrics,
 )
-from review_queue import build_review_queue, save_review_queue
-from review_queue import merge_review_queue
+from main import evaluate_attack
+from review_queue import build_review_queue, merge_review_queue, save_review_queue
+
 
 def run_benchmark(cases):
     if not cases:
@@ -75,7 +76,7 @@ def main():
     with open(file_path, "r", encoding="utf-8") as file:
         cases = json.load(file)
 
-    matrix, metrics = run_benchmark(cases)
+    run_benchmark(cases)
 
     comparison = compare_detectors(cases)
 

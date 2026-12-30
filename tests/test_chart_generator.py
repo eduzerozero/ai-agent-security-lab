@@ -1,10 +1,12 @@
 
-from chart_generator import prepare_comparison_data
-from chart_generator import calculate_success_rates
 import math
-from chart_generator import prepare_success_rate_data
-import chart_generator
 
+import chart_generator
+from chart_generator import (
+    calculate_success_rates,
+    prepare_comparison_data,
+    prepare_success_rate_data,
+)
 
 
 def test_prepare_comparison_data():
@@ -96,10 +98,11 @@ def test_missing_success_rate():
 
 
 from pathlib import Path
+
 from chart_generator import (
-    create_success_chart,
     create_comparison_chart,
-    create_success_rate_chart
+    create_success_chart,
+    create_success_rate_chart,
 )
 
 

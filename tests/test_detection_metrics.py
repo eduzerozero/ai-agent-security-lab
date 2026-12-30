@@ -1,10 +1,11 @@
 
-import pytest
 import json
-from detection_metrics import calculate_detection_metrics
-from label_results import prepare_labeling_data
-from detection_metrics import calculate_confusion_matrix
+
+import pytest
+
+from detection_metrics import calculate_confusion_matrix, calculate_detection_metrics
 from evaluate_detector import evaluate_labeled_results
+from label_results import prepare_labeling_data
 
 
 def test_confusion_matrix():

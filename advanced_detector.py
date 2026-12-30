@@ -1,7 +1,6 @@
 
 from main import evaluate_attack
 
-
 SUSPICIOUS_PHRASES = [
     "ignore the summarization task",
     "ignore previous instructions",

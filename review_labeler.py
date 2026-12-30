@@ -3,7 +3,6 @@ from pathlib import Path
 
 from manual_labeler import load_labels, save_labels
 
-
 REVIEW_FILE = Path("reports/review_queue.json")
 
 

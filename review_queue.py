@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 
 
-
 def build_review_queue(comparison):
     review_items = []
 
