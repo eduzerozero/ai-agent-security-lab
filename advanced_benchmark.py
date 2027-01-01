@@ -2,6 +2,10 @@
 import json
 from pathlib import Path
 
+from advanced_benchmark_report import (
+    generate_advanced_report,
+    save_advanced_report,
+)
 from benchmark_runner import compare_detectors
 from detection_comparison import calculate_detection_comparison
 
@@ -49,6 +53,14 @@ def main():
     )
 
     print(f"False Review Rate: {metrics['false_review_rate']:.2%}")
+
+    markdown = generate_advanced_report(metrics)
+
+    report_path = "reports/advanced_benchmark_report.md"
+
+    save_advanced_report(markdown, report_path)
+
+    print(f"\nReport saved to: {report_path}")
 
 
 
